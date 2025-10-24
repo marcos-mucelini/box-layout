@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Box Model CSS - Exemplo Didático</title>
+    <style>
+      /* ===== RESET BÁSICO ===== */
+      /* Remove margens e preenchimentos padrão de todos os elementos */
+      * {
+        margin: 0;
+        padding: 0;
+        /* Faz com que padding e border sejam incluídos na largura e altura total do elemento */
+        box-sizing: border-box;
+      }
+
+      /* ===== ESTILOS GERAIS ===== */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6; /* Espaçamento entre linhas */
+        background-color: #f5f5f5;
+        color: #333;
+        padding: 20px; /* Espaço interno em todos os lados do body */
+        max-width: 1200px; /* Largura máxima do conteúdo */
+        margin: 0 auto; /* Centraliza o conteúdo na página */
+      }
+
+      /* ===== CABEÇALHO PRINCIPAL ===== */
+      header {
+        text-align: center;
+        margin-bottom: 30px; /* Espaço externo abaixo do cabeçalho */
+        padding: 20px; /* Espaço interno */
+        background-color: #2c3e50;
+        color: white;
+        border-radius: 8px; /* Cantos arredondados */
+      }
+
+      h1 {
+        margin-bottom: 10px; /* Espaço abaixo do título */
+      }
+
+      /* ===== SEÇÃO DE INTRODUÇÃO ===== */
+      .intro {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 15px;
+        background-color: #ecf0f1;
+        border-radius: 8px;
+      }
+
+      /* ===== CONTAINER PARA AS DEMONSTRAÇÕES DO BOX MODEL ===== */
+      .box-model-container {
+        display: flex; /* Layout flexível para os elementos filhos */
+        flex-wrap: wrap; /* Permite que os elementos quebrem linha se necessário */
+        gap: 30px; /* Espaço entre os elementos filhos */
+        margin-bottom: 40px;
+      }
+
+      /* ===== CAIXA DE DEMONSTRAÇÃO INDIVIDUAL ===== */
+      .box-model-demo {
+        flex: 1; /* Ocupa o espaço disponível igualmente */
+        min-width: 300px; /* Largura mínima */
+        padding: 20px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+      }
+
+      /* ===== VISUALIZAÇÃO GRÁFICA DO BOX MODEL ===== */
+      .box-model-visual {
+        position: relative; /* Permite posicionamento absoluto dos elementos filhos */
+        margin: 30px auto; /* Centraliza horizontalmente */
+        width: 200px;
+        height: 200px;
+      }
+
+      /* MARGEM - Espaço externo ao redor da borda */
+      .margin {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 204, 0, 0.2); /* Amarelo transparente */
+        border: 2px dashed #ffcc00; /* Borda tracejada amarela */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* BORDA - Linha que envolve o padding e conteúdo */
+      .border {
+        position: absolute;
+        top: 20px; /* Representa a margem */
+        left: 20px; /* Representa a margem */
+        width: calc(100% - 40px); /* 100% - margem esquerda + direita */
+        height: calc(100% - 40px); /* 100% - margem superior + inferior */
+        background-color: rgba(255, 0, 0, 0.2); /* Vermelho transparente */
+        border: 2px solid #ff0000; /* Borda sólida vermelha */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* PADDING - Espaço entre a borda e o conteúdo */
+      .padding {
+        position: absolute;
+        top: 40px; /* Margem + borda */
+        left: 40px; /* Margem + borda */
+        width: calc(
+          100% - 80px
+        ); /* 100% - (margem + borda) esquerda + direita */
+        height: calc(
+          100% - 80px
+        ); /* 100% - (margem + borda) superior + inferior */
+        background-color: rgba(0, 150, 255, 0.2); /* Azul transparente */
+        border: 2px dotted #0096ff; /* Borda pontilhada azul */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* CONTEÚDO - Área central onde fica o conteúdo real */
+      .content {
+        position: absolute;
+        top: 60px; /* Margem + borda + padding */
+        left: 60px; /* Margem + borda + padding */
+        width: calc(
+          100% - 120px
+        ); /* 100% - (margem + borda + padding) esquerda + direita */
+        height: calc(
+          100% - 120px
+        ); /* 100% - (margem + borda + padding) superior + inferior */
+        background-color: rgba(0, 200, 0, 0.2); /* Verde transparente */
+        border: 1px solid #00c800; /* Borda sólida verde */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      /* ===== RÓTULOS PARA IDENTIFICAR AS PARTES DO BOX MODEL ===== */
+      .labels {
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      .label-item {
+        display: inline-block;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .margin-label {
+        background-color: rgba(255, 204, 0, 0.3);
+        border: 1px dashed #ffcc00;
+      }
+
+      .border-label {
+        background-color: rgba(255, 0, 0, 0.3);
+        border: 1px solid #ff0000;
+      }
+
+      .padding-label {
+        background-color: rgba(0, 150, 255, 0.3);
+        border: 1px dotted #0096ff;
+      }
+
+      .content-label {
+        background-color: rgba(0, 200, 0, 0.3);
+        border: 1px solid #00c800;
+      }
+
+      /* ===== EXEMPLO PRÁTICO INTERATIVO ===== */
+      .practical-example {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 40px;
+      }
+
+      /* Caixa de exemplo com valores iniciais */
+      .example-box {
+        width: 80%;
+        margin: 20px auto;
+        padding: 30px;
+        border: 5px solid #e74c3c;
+        background-color: #3498db;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+      }
+
+      /* Estilo para exemplos de código */
+      .code-example {
+        background-color: #2c3e50;
+        color: #ecf0f1;
+        padding: 15px;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        margin: 20px 0;
+        overflow-x: auto; /* Adiciona rolagem horizontal se necessário */
+      }
+
+      /* ===== CONTROLES INTERATIVOS ===== */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+        justify-content: center;
+      }
+
+      .control-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 10px;
+      }
+
+      .control-group label {
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      /* Caixa interativa que será modificada pelos controles */
+      .interactive-box {
+        width: 200px;
+        height: 100px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 5px solid #e74c3c;
+        background-color: #3498db;
+        color: white;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease; /* Transição suave para as mudanças */
+      }
+
+      /* ===== EXEMPLO DE LAYOUT DE SITE ===== */
+      .layout-example {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 40px;
+      }
+
+      /* Container principal do site de exemplo */
+      .site-container {
+        border: 3px solid #2c3e50;
+        padding: 15px;
+        margin: 10px 0;
+      }
+
+      /* Cabeçalho do site de exemplo */
+      .site-header {
+        background-color: #34495e;
+        color: white;
+        padding: 20px;
+        margin: 10px 0;
+        text-align: center;
+        border-radius: 5px;
+      }
+
+      /* Navegação do site de exemplo */
+      .site-nav {
+        background-color: #3498db;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+      }
+
+      .site-nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+      }
+
+      .site-nav li {
+        margin: 0 15px;
+      }
+
+      .site-nav a {
+        color: white;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+
+      .site-nav a:hover {
+        background-color: #2980b9;
+      }
+
+      /* Conteúdo principal do site de exemplo */
+      .site-main {
+        display: flex;
+        margin: 10px 0;
+        gap: 20px;
+      }
+
+      .site-article {
+        flex: 3; /* Ocupa 3 partes do espaço disponível */
+        background-color: #ecf0f1;
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      .site-aside {
+        flex: 1; /* Ocupa 1 parte do espaço disponível */
+        background-color: #bdc3c7;
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      /* Rodapé do site de exemplo */
+      .site-footer {
+        background-color: #34495e;
+        color: white;
+        padding: 15px;
+        margin: 10px 0;
+        text-align: center;
+        border-radius: 5px;
+      }
+
+      /* ===== RODAPÉ DA PÁGINA ===== */
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        background-color: #2c3e50;
+        color: white;
+        border-radius: 8px;
+      }
+
+      /* ===== ESTILOS PARA DESTACAR PROPRIEDADES E VALORES ===== */
+      .property {
+        font-weight: bold;
+        color: #e74c3c;
+      }
+
+      .value {
+        font-weight: bold;
+        color: #3498db;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CABEÇALHO PRINCIPAL DA PÁGINA -->
+    <header>
+      <h1>Box Model CSS - Exemplo Didático</h1>
+      <p>Entendendo Margin, Border, Padding e Content</p>
+    </header>
+
+    <!-- SEÇÃO DE INTRODUÇÃO AO CONCEITO -->
+    <section class="intro">
+      <h2>O que é o Box Model?</h2>
+      <p>
+        No CSS, todos os elementos são representados como "caixas". O Box Model
+        descreve como essas caixas são compostas por:
+      </p>
+      <!-- Lista explicativa dos componentes do Box Model -->
+      <ul style="display: inline-block; text-align: left; margin-top: 10px">
+        <li>
+          <span class="property">Content</span>: O conteúdo real do elemento
+          (texto, imagem, etc.)
+        </li>
+        <li>
+          <span class="property">Padding</span>: O espaço entre o conteúdo e a
+          borda
+        </li>
+        <li>
+          <span class="property">Border</span>: A linha que envolve o padding e
+          o conteúdo
+        </li>
+        <li>
+          <span class="property">Margin</span>: O espaço externo, entre a borda
+          e outros elementos
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTAINER PARA AS DEMONSTRAÇÕES VISUAIS DO BOX MODEL -->
+    <div class="box-model-container">
+      <!-- PRIMEIRA CAIXA: VISUALIZAÇÃO GRÁFICA -->
+      <div class="box-model-demo">
+        <h2>Visualização do Box Model</h2>
+        <!-- Container para a representação visual do Box Model -->
+        <div class="box-model-visual">
+          <!-- Camada da MARGEM (amarela) -->
+          <div class="margin">
+            <!-- Camada da BORDA (vermelha) -->
+            <div class="border">
+              <!-- Camada do PADDING (azul) -->
+              <div class="padding">
+                <!-- Camada do CONTEÚDO (verde) -->
+                <div class="content">Content</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Legenda para identificar as diferentes partes -->
+        <div class="labels">
+          <div class="label-item margin-label">Margin</div>
+          <div class="label-item border-label">Border</div>
+          <div class="label-item padding-label">Padding</div>
+          <div class="label-item content-label">Content</div>
+        </div>
+      </div>
+
+      <!-- SEGUNDA CAIXA: EXEMPLO DE CÓDIGO E CÁLCULOS -->
+      <div class="box-model-demo">
+        <h2>Exemplo de Código</h2>
+        <!-- Exemplo de código CSS -->
+        <div class="code-example">
+          <pre>
+/* Estilo CSS para uma caixa */
+.caixa {
+  width: 200px;          /* Largura do conteúdo */
+  height: 150px;         /* Altura do conteúdo */
+  padding: 20px;         /* Espaço interno */
+  border: 5px solid red; /* Borda */
+  margin: 30px;          /* Espaço externo */
+}</pre
+          >
+        </div>
+        <!-- Explicação dos cálculos de dimensão -->
+        <p>No exemplo ao lado, as dimensões totais do elemento seriam:</p>
+        <p>
+          <strong>Largura total</strong>: 200px (content) + 40px (padding) +
+          10px (border) + 60px (margin) = 310px
+        </p>
+        <p>
+          <strong>Altura total</strong>: 150px (content) + 40px (padding) + 10px
+          (border) + 60px (margin) = 260px
+        </p>
+      </div>
+    </div>
+
+    <!-- SEÇÃO COM EXEMPLO INTERATIVO -->
+    <section class="practical-example">
+      <h2>Exemplo Interativo</h2>
+      <p>
+        Use os controles abaixo para alterar as propriedades da caixa e veja o
+        resultado:
+      </p>
+
+      <!-- Controles para ajustar as propriedades do Box Model -->
+      <div class="controls">
+        <div class="control-group">
+          <label for="margin">Margin</label>
+          <input type="range" id="margin" min="0" max="50" value="20" />
+          <span id="margin-value">20px</span>
+        </div>
+        <div class="control-group">
+          <label for="padding">Padding</label>
+          <input type="range" id="padding" min="0" max="50" value="20" />
+          <span id="padding-value">20px</span>
+        </div>
+        <div class="control-group">
+          <label for="border">Border</label>
+          <input type="range" id="border" min="0" max="20" value="5" />
+          <span id="border-value">5px</span>
+        </div>
+      </div>
+
+      <!-- Caixa que será modificada pelos controles -->
+      <div class="interactive-box" id="interactive-box">
+        Esta é uma caixa interativa!
+      </div>
+    </section>
+
+    <!-- EXEMPLO DE LAYOUT DE SITE USANDO O CONCEITO DE CAIXAS -->
+    <section class="layout-example">
+      <h2>Exemplo de Layout com Caixas</h2>
+      <p>
+        Abaixo temos um exemplo de site simples, onde cada elemento é uma caixa
+        dentro de outras caixas:
+      </p>
+
+      <!-- Container principal do site exemplo -->
+      <div class="site-container">
+        <!-- Cabeçalho do site exemplo -->
+        <header class="site-header">
+          <h1>Cabeçalho do Site</h1>
+          <p>Esta é uma caixa que contém o título e descrição do site</p>
+        </header>
+
+        <!-- Navegação do site exemplo -->
+        <nav class="site-nav">
+          <ul>
+            <li><a href="#">Página Inicial</a></li>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Serviços</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </nav>
+
+        <!-- Conteúdo principal do site exemplo -->
+        <main class="site-main">
+          <!-- Artigo principal -->
+          <article class="site-article">
+            <h2>Artigo Principal</h2>
+            <p>
+              Este é o conteúdo principal do site, dentro de uma caixa de
+              artigo.
+            </p>
+            <p>
+              Note como cada seção é uma caixa com seu próprio padding, border e
+              margin.
+            </p>
+          </article>
+
+          <!-- Barra lateral -->
+          <aside class="site-aside">
+            <h3>Barra Lateral</h3>
+            <p>Esta é uma caixa lateral com conteúdo complementar.</p>
+          </aside>
+        </main>
+
+        <!-- Rodapé do site exemplo -->
+        <footer class="site-footer">
+          <p>Rodapé do Site - outra caixa no layout</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- RODAPÉ DA PÁGINA -->
+    <footer>
+      <p>
+        Exemplo criado para aula de Layout e CSS - Marista Escola Social
+        Cascavel.
+      </p>
+    </footer>
+
+    <!-- JAVASCRIPT PARA A INTERATIVIDADE -->
+    <script>
+      // ===== CÓDIGO PARA OS CONTROLES INTERATIVOS =====
+
+      // Obtém o elemento de input da margem e adiciona um "ouvinte" de evento
+      document.getElementById("margin").addEventListener("input", function () {
+        // Obtém o valor atual do controle deslizante e adiciona 'px'
+        const value = this.value + "px";
+
+        // Aplica a margem à caixa interativa
+        document.getElementById("interactive-box").style.margin = value;
+
+        // Atualiza o texto que mostra o valor atual
+        document.getElementById("margin-value").textContent = value;
+      });
+
+      // Obtém o elemento de input do padding e adiciona um "ouvinte" de evento
+      document.getElementById("padding").addEventListener("input", function () {
+        // Obtém o valor atual do controle deslizante e adiciona 'px'
+        const value = this.value + "px";
+
+        // Aplica o padding à caixa interativa
+        document.getElementById("interactive-box").style.padding = value;
+
+        // Atualiza o texto que mostra o valor atual
+        document.getElementById("padding-value").textContent = value;
+      });
+
+      // Obtém o elemento de input da borda e adiciona um "ouvinte" de evento
+      document.getElementById("border").addEventListener("input", function () {
+        // Cria o valor para a propriedade border: tamanho + estilo + cor
+        const value = this.value + "px solid #e74c3c";
+
+        // Aplica a borda à caixa interativa
+        document.getElementById("interactive-box").style.border = value;
+
+        // Atualiza o texto que mostra apenas o tamanho da borda
+        document.getElementById("border-value").textContent = this.value + "px";
+      });
+    </script>
+  </body>
+</html>
